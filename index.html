@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connor Maira</title>
+<meta name="description" content="Connor Maira builds AI and automation tools for operations work. Background in IT, field operations and warehousing.">
+<meta property="og:title" content="Connor Maira">
+<meta property="og:description" content="AI and automation tools for operations work, with the code, tests and a demo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Cpath d='M5 13q6-4 11 5 5-9 11-5-7 1-11 10-4-9-11-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151a21);--alt:light-dark(#f3f1ec,#1b212a);--ink:light-dark(#111418,#f1f0ec);--soft:light-dark(#50565e,#b3b8bf);--line:light-dark(#d9d7d0,#303843);--accent:light-dark(#c2410c,#f58a55);--bar:light-dark(#b4bac2,#56606d);--night:light-dark(#16304b,#070b12);--sky-ink:light-dark(#14202e,#f1f0ec);--scene:clamp(200px,30vw,440px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #f58a55;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(52px,7vw,96px)}
+.alt{background:var(--alt)}.soft{color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid currentColor;font-weight:600;text-decoration:none}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{background:#c2410c;border-color:#c2410c;color:#fff}.btn.main:hover{background:#9a3412;border-color:#9a3412;color:#fff}
+
+.hero{position:relative;background:light-dark(#dfe9f0,#0a1322);color:var(--sky-ink);padding:0;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ground{position:absolute;left:0;right:0;bottom:0;height:65px;background:var(--night)}
+.hero .wrap{position:relative;min-height:min(92vh,840px);display:flex;flex-direction:column;gap:clamp(36px,7vh,80px);padding-block:20px calc(var(--scene) + 110px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-size:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover,.hero .btn:not(.main):hover{color:var(--accent)}.dark a:not(.main):hover{color:#ffc9a3}
+nav a:first-child{font:700 20px "Space Grotesk",system-ui,sans-serif;margin-right:auto}
+.intro{display:grid;gap:22px;justify-items:start}
+h1{font-size:clamp(38px,6.2vw,70px);max-width:15ch}
+.intro p{font-size:clamp(17px,1.6vw,20px);max-width:46ch}
+.hero .btn:not(.main){background:light-dark(rgba(255,255,255,.6),rgba(10,19,34,.45))}
+.sky-note{position:absolute;left:max(16px,4vw,50% - 580px + 4vw);right:max(16px,4vw,50% - 580px + 4vw);bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:4px 20px;font-size:14px;color:#d5dde8}
+.sky-note button{flex:none;margin-left:auto;font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;color:#fff;background:transparent;border:1px solid #8fa3b8;border-radius:8px;cursor:pointer}
+
+.dark{background:var(--night);color:#f1f0ec}
+.about{padding-top:clamp(36px,5vw,64px)}
+.about .lead{font-size:clamp(18px,1.8vw,21px);margin-top:18px;color:#e3e9ef}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px;margin-top:44px}
+.three div{border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+.three svg{width:44px;height:44px;color:#ffb98a;display:block;margin-bottom:14px}
+.three p{color:#c5d0dc;margin-top:8px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.stack{display:grid;gap:20px;justify-items:start}
+.kicker{font-weight:600;color:var(--accent);font-size:15px}
+.facts{display:grid;gap:0;margin:0;width:100%}
+.facts div{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:600}.facts dd{margin:0;color:var(--soft)}
+figure{margin:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.5vw,28px)}
+.alt figure{background:#111418;border-color:#111418;color:#f1f0ec}
+figcaption{font-weight:600;font-size:18px;line-height:1.4;margin-bottom:18px}
+.row{display:grid;grid-template-columns:3em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;height:34px}
+.row b{font-weight:500}.row span:last-child{text-align:right}
+.track{position:relative;height:100%;display:flex;align-items:center}
+.track i{display:block;height:20px;background:var(--bar);border-radius:0 3px 3px 0}
+.track::after{content:"";position:absolute;left:43.75%;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.hit{font-weight:700}.hit b{font-weight:700}.hit i{background:var(--accent)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}.alt .note{color:#b3b8bf}
+pre{margin:0;width:100%;overflow-x:auto;color:#f1f0ec;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre em{font-style:normal;color:#f5a477}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;margin-top:36px}
+.four h3{margin-bottom:8px}.four p{color:var(--soft)}
+.four div{border-top:3px solid var(--accent);padding-top:18px}
+footer{padding-block:clamp(52px,7vw,96px) 32px;background:var(--night)}
+footer .btns{margin-top:26px}
+footer small{display:block;margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#c5d0dc}
+@media(hover:none),(max-width:560px){.mouse{display:none}}
+@media(max-width:900px){.hero .wrap{padding-bottom:calc(var(--scene) + 240px)}}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav a:first-child{width:100%}nav{gap:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="sky" role="img" aria-label="Layered blue mountain ridges under a low sun, with a flock of starlings moving across the sky"></canvas>
+  <div class="ground"></div>
+  <div class="wrap">
+    <nav aria-label="Main"><a href="#top">Connor Maira</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#how">How I build</a><a href="#contact">Contact</a></nav>
+    <div class="intro">
+      <h1>I build AI tools for operations that refuse to guess.</h1>
+      <p>My background is IT, field operations and warehousing. I use fixed rules wherever the answer can be checked, and AI only where judgment is needed.</p>
+      <div class="btns">
+        <a class="btn main" href="https://www.loom.com/share/94733a5ee87c4f488863e7fd4037963f">Watch the 90-second demo</a>
+        <a class="btn" href="https://github.com/connormaira">See the code</a>
+        <a class="btn" href="https://www.linkedin.com/in/connor-maira-471858201/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-1.9 3.76-1.9 4.02 0 4.88 2.5 4.88 5.9V21h-4v-5.1c0-1.3-.03-2.9-1.8-2.9s-2.1 1.37-2.1 2.8V21h-4z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="sky-note"><span class="mouse">Each bird follows three fixed rules. Your pointer is the falcon.</span><button id="pause" type="button">Pause birds</button></div>
+</header>
+
+<main>
+<section class="dark about" id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="lead">I’ve spent my career in IT, field operations and warehousing, close to where the work happens. I’ve counted the inventory, chased the late transfer and acted on the report. So I build tools that say what they know and what they don’t.</p>
+  <div class="three">
+    <div>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38M13 25l6 4-6 4M24 33h10"/></svg>
+      <h3>IT</h3><p>Supported point-of-sale software for business customers, then taught myself to build AI agents and automation on my own hardware.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h24v20H4zM28 20h8l8 8v6H28z"/><circle cx="13" cy="35" r="4" fill="var(--night)"/><circle cx="35" cy="35" r="4" fill="var(--night)"/></svg>
+      <h3>Field operations</h3><p>Dispatched a fleet of about 25 drivers and wrote the procedures the team ran on.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 24 8l20 12v20H4zM14 40V26h20v14M14 31h20M14 36h20"/></svg>
+      <h3>Warehousing</h3><p>Receiving, cycle counts, site-to-site transfers and material ordering, plus the stock analysis that keeps jobs from running short.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap split">
+  <div class="stack">
+    <span class="kicker">Project one</span>
+    <h2>field-ops-analyzer</h2>
+    <p>Finds which locations miss scheduled jobs for reasons they can control. It won’t publish numbers it can’t trust.</p>
+    <p class="soft">Rank locations by lost dollars and you mostly rank them by size. In the sample data, BIR is seventh of nine by dollars, yet it has by far the largest share of losses it could have prevented.</p>
+    <dl class="facts">
+      <div><dt>Bad data</dt><dd>Blocked and named in the report, not averaged in</dd></div>
+      <div><dt>AI answers</dt><dd>Pass through five checks written in plain code</dd></div>
+      <div><dt>Tests</dt><dd>118 offline tests pass. Two that call the paid Claude API haven’t been run yet</dd></div>
+      <div><dt>Built with</dt><dd>Python, Claude API, MCP (a standard way to give AI tools), Docker</dd></div>
+    </dl>
+    <div class="btns"><a class="btn main" href="https://github.com/connormaira/field-ops-analyzer">Code on GitHub</a><a class="btn" href="https://www.loom.com/share/94733a5ee87c4f488863e7fd4037963f">Watch the demo</a></div>
+  </div>
+  <figure>
+    <figcaption>Share of each location’s lost revenue that came from causes it controls</figcaption>
+    <div id="chart"></div>
+    <p class="note">Dashed line: company average, 35.0%. LAR and YEW have under 20 missed jobs, too few to flag. All data is synthetic.</p>
+  </figure>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+  <div class="stack">
+    <span class="kicker">Project two</span>
+    <h2>glist</h2>
+    <p>Checks public job boards and adds new matching roles to a plain list. You choose the companies, titles and places in a settings file.</p>
+    <dl class="facts">
+      <div><dt>No AI</dt><dd>The rules are known, so it uses only rules. No account or API key needed</dd></div>
+      <div><dt>Failures</dt><dd>A board that breaks or returns nothing is named, never skipped silently</dd></div>
+      <div><dt>Tests</dt><dd>47 pass, and none of them touch the network</dd></div>
+      <div><dt>Built with</dt><dd>Python with nothing extra to install, Docker</dd></div>
+    </dl>
+    <div class="btns"><a class="btn main" href="https://github.com/connormaira/glist">Code on GitHub</a></div>
+  </div>
+  <figure>
+    <figcaption>A trial run on the included sample boards</figcaption>
+<pre tabindex="0" aria-label="Sample output">$ python3 glist.py --config sample/config.toml --dry-run
+
+Example Robotics: 4 found, <em>2 matched</em>
+Sample Health:    4 found, <em>3 matched</em>
+
+[DEN] Support Engineer, Example Robotics
+[CHI] Data Analyst, Claims, Sample Health
+[CHI] Support Engineer (×2 openings), Sample Health
+
+Dry run: <em>3 new</em>, 3 would be added.
+Nothing was written.</pre>
+    <p class="note">Output shortened to fit. The companies and jobs are made up.</p>
+  </figure>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How I build</h2>
+  <div class="four">
+    <div><h3>Rules before AI</h3><p>If a rule can settle it, code settles it. The model gets only the part that needs judgment.</p></div>
+    <div><h3>Stop, don’t guess</h3><p>Missing or corrupt data is held back and labelled. A blank with a reason beats a wrong number.</p></div>
+    <div><h3>Code checks the model</h3><p>In field-ops-analyzer, the AI picks which facts to show. Code looks up and prints every figure.</p></div>
+    <div><h3>Plain words out</h3><p>A report should tell the person doing the work what to look at first.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="dark" id="contact"><div class="wrap">
+  <h2>Have an operations problem worth automating?</h2>
+  <p style="margin-top:14px;color:#e3e9ef">I’m in the Raleigh–Durham area of North Carolina. LinkedIn is the best way to reach me.</p>
+  <div class="btns"><a class="btn main" href="https://www.linkedin.com/in/connor-maira-471858201/">Message me on LinkedIn</a><a class="btn" href="https://github.com/connormaira">GitHub</a></div>
+  <small>Connor Maira. The birds use Craig Reynolds’ “boids” rules: keep apart, match heading, stay close.</small>
+</div></footer>
+
+<script>
+{
+const rows=[['BIR',73.6],['PIN',36.7],['ELM',33.9],['OKW',33.6],['FIR',31.8],['CED',31.1],['LAR',25.4],['YEW',25.3],['ASH',23.3]];
+document.getElementById('chart').innerHTML=rows.map(([n,v],i)=>`<div class="row${i?'':' hit'}"><b>${n}</b><span class="track"><i style="width:${v/80*100}%"></i></span><span>${v}%</span></div>`).join('');
+
+// Ridges, sky and flock. The flock is adapted from Murmuration.
+const cv=document.getElementById('sky'),hero=cv.parentElement,x=cv.getContext('2d'),btn=document.getElementById('pause');
+const mq=matchMedia('(prefers-reduced-motion: reduce)'),dq=matchMedia('(prefers-color-scheme: dark)');
+let W=0,H=0,S=0,top=0,birds=[],paused=mq.matches,seen=true,raf=0,par=0,P;const ptr={x:0,y:0,on:false};
+const R=34,rnd=Math.random,fr=v=>v-Math.floor(v),hash=(k,i)=>fr(Math.sin(k*12.9898+i*78.233)*43758.5453);
+const stars=Array.from({length:120},()=>[rnd(),rnd()**1.5*.7,.5+rnd()*1.1,.25+rnd()*.6]);
+const LIGHT={sky:[[0,'#c9dcec'],[.5,'#e6edf1'],[.82,'#fbe6cb'],[1,'#fcd3a6']],sun:'#fffaf0',glow:'255,238,205',mist:'238,243,246',bird:'#14202e',stars:0,
+  ridge:['#b4c6d9','#97afc8','#7693b2','#52749a','#33557b','#16304b']};
+const DARK={sky:[[0,'#050a15'],[.5,'#0d1a30'],[.85,'#1c2f4f'],[1,'#2a4066']],sun:'#eef2ff',glow:'190,210,255',mist:'70,92,132',bird:'#c3cfe2',stars:1,
+  ridge:['#22334f','#1b2a44','#152239','#0f1a2d','#0a1220','#070b12']};
+function theme(){const t=document.documentElement.dataset.theme;P=(t?t==='dark':dq.matches)?DARK:LIGHT}
+function size(){
+  const w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+  const kx=W?w/W:1,ky=H?h/H:1;W=w;H=h;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  S=Math.max(200,Math.min(W*.3,440));top=H-64-S*.5;
+  for(const b of birds){b.x*=kx;b.y*=ky}
+  const n=W<700?260:640;
+  while(birds.length<n){const a=rnd()*6.283;birds.push({x:W*(.62+rnd()*.33),y:W>900?H*(.2+rnd()*.3):top-60-rnd()*120,vx:Math.cos(a)*2,vy:Math.sin(a)*2})}
+  birds.length=n;draw();
+}
+function step(){
+  par+=((ptr.on?ptr.x/W-.5:0)-par)*.05;
+  const cell=new Map(),key=(i,j)=>i*7919+j;
+  for(const b of birds){const k=key(b.x/R|0,b.y/R|0);cell.has(k)?cell.get(k).push(b):cell.set(k,[b])}
+  const l=W>900?W*.6:40,t=W>900?90:H-64-S-170,lift=W>900?.12:.3;
+  for(const b of birds){
+    let ax=0,ay=0,cx=0,cy=0,sx=0,sy=0,n=0;const ci=b.x/R|0,cj=b.y/R|0;
+    for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++)for(const o of cell.get(key(i,j))||[]){
+      if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,q=dx*dx+dy*dy;if(q>R*R)continue;
+      n++;ax+=o.vx;ay+=o.vy;cx+=o.x;cy+=o.y;if(q<121){sx-=dx/(q+1);sy-=dy/(q+1)}}
+    if(n){b.vx+=(ax/n-b.vx)*.05+(cx/n-b.x)*.0009;b.vy+=(ay/n-b.vy)*.05+(cy/n-b.y)*.0009}
+    b.vx+=sx*1.4;b.vy+=sy*1.4;
+    if(ptr.on){const dx=b.x-ptr.x,dy=b.y-ptr.y,q=Math.hypot(dx,dy);if(q<120){b.vx+=dx/(q+1);b.vy+=dy/(q+1)}}
+    if(b.x<l)b.vx+=.12;if(b.x>W-50)b.vx-=.12;if(b.y<t)b.vy+=lift;if(b.y>top-20)b.vy-=.22;
+    const s=Math.hypot(b.vx,b.vy)||1,k=s>3.4?3.4/s:s<1.5?1.5/s:1;b.vx*=k;b.vy*=k;b.x+=b.vx;b.y+=b.vy;
+  }
+}
+const ridgeY=(i,u)=>{const m=1.45-i*.13;return H-64-S*(.86-i*.155)-S*(.07+.012*i)*(.55*Math.sin(u/(420*m)+i*1.7)+.3*Math.sin(u/(170*m)+i*2.9+1)+.15*Math.sin(u/(67*m)+i*4.3+2))};
+function draw(){
+  if(!P)theme();
+  const hz=H-64-S*.8,g=x.createLinearGradient(0,0,0,hz);
+  for(const[o,c]of P.sky)g.addColorStop(o,c);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(P.stars)for(const[a,b,r,o]of stars){x.fillStyle=`rgba(235,240,255,${o})`;x.beginPath();x.arc(a*W,b*hz,r,0,6.283);x.fill()}
+  const sx=W*(W>900?.7:.72),sy=H-64-S*1.04,sr=Math.max(30,W*.034),s=x.createRadialGradient(sx,sy,sr*.6,sx,sy,S*1.5);
+  s.addColorStop(0,`rgba(${P.glow},.9)`);s.addColorStop(.25,`rgba(${P.glow},.35)`);s.addColorStop(1,`rgba(${P.glow},0)`);
+  x.fillStyle=s;x.fillRect(0,0,W,H);
+  x.fillStyle=P.sun;x.beginPath();x.arc(sx,sy,sr,0,6.283);x.fill();
+  for(let i=0;i<6;i++){
+    const off=-par*(i+1)*7,y0=H-64-S*(.86-i*.155);
+    if(i){const m=x.createLinearGradient(0,y0-S*.14,0,y0+S*.2);m.addColorStop(0,`rgba(${P.mist},0)`);m.addColorStop(.45,`rgba(${P.mist},.5)`);m.addColorStop(1,`rgba(${P.mist},0)`);x.fillStyle=m;x.fillRect(0,y0-S*.14,W,S*.34)}
+    x.fillStyle=P.ridge[i];x.beginPath();x.moveTo(0,H);
+    for(let px=0;px<=W+8;px+=8)x.lineTo(px,ridgeY(i,px-off));
+    x.lineTo(W,H);x.fill();
+    if(i>3){const big=i===5,k0=Math.floor(-off/9)-1;x.beginPath();
+      for(let k=k0;k*9+off<W+9;k++){if(hash(k,i)<.3)continue;const u=k*9,px=u+off,y=ridgeY(i,u)+3,h=(big?10:5)+hash(k,i+9)*(big?22:11),w=big?5:3.2;x.moveTo(px-w,y);x.lineTo(px,y-h);x.lineTo(px+w,y)}
+      x.fill()}
+  }
+  x.fillStyle=P.bird;x.beginPath();
+  for(const b of birds){const s=Math.hypot(b.vx,b.vy)||1,u=b.vx/s,v=b.vy/s;x.moveTo(b.x+u*4,b.y+v*4);x.lineTo(b.x-u*4-v*1.8,b.y-v*4+u*1.8);x.lineTo(b.x-u*4+v*1.8,b.y-v*4-u*1.8);x.closePath()}
+  x.fill();
+}
+const mo=new MutationObserver(()=>{theme();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+dq.addEventListener('change',()=>{theme();draw()});
+function loop(){raf=0;if(paused||!seen)return;step();draw();raf=requestAnimationFrame(loop)}
+function sync(){btn.textContent=paused?'Play birds':'Pause birds';if(!raf)raf=requestAnimationFrame(loop)}
+btn.addEventListener('click',()=>{paused=!paused;sync()});
+mq.addEventListener('change',()=>{paused=mq.matches;sync()});
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true});
+for(const t of['pointerleave','pointercancel'])hero.addEventListener(t,()=>{ptr.on=false});
+const ro=new ResizeObserver(size);ro.observe(hero);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()});io.observe(hero);
+theme();size();for(let i=0;i<150;i++)step();par=0;draw();sync();
+}
+</script>
+</body>
+</html>

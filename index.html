@@ -174,7 +174,33 @@ Nothing was written.</pre>
   </figure>
 </div></section>
 
-<section id="how"><div class="wrap">
+<section><div class="wrap split">
+  <div class="stack">
+    <span class="kicker">Project three</span>
+    <h2>hardscape-estimator</h2>
+    <p>Turns a homeowner’s message into a line-item price for a paver patio, or a clear reason there isn’t one.</p>
+    <p class="soft">AI finds the facts in the message and words the reply. Code checks its work and does all the pricing.</p>
+    <dl class="facts">
+      <div><dt>Prices</dt><dd>Shown only when six checks pass, from the size of the patio to state license limits</dd></div>
+      <div><dt>Replies</dt><dd>Saved only after the contractor types “approve”. It has no way to send a message</dd></div>
+      <div><dt>Tests</dt><dd>142 offline tests pass. All 25 live tests also passed in one run on Claude Opus 5.6 on December 28, 2026</dd></div>
+      <div><dt>Built with</dt><dd>Python, Claude API, Docker</dd></div>
+    </dl>
+    <div class="btns"><a class="btn main" href="https://github.com/connormaira/hardscape-estimator">Code on GitHub</a></div>
+  </div>
+  <figure>
+    <figcaption>What four sample messages get back</figcaption>
+    <dl class="facts">
+      <div><dt>“16x20”, on grass</dt><dd>$7,180.80, labeled a ballpark until there’s a site visit</dd></div>
+      <div><dt>No size given</dt><dd>No price. It asks how long and how wide</dd></div>
+      <div><dt>Adds a gas fire pit</dt><dd>No price. Gas and fire pits aren’t work it can price</dd></div>
+      <div><dt>“40x40”</dt><dd>No price. The total reaches North Carolina’s $30,000 limit for work without a landscape license</dd></div>
+    </dl>
+    <p class="note">The contractor, customers and prices are invented.</p>
+  </figure>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
   <h2>How I build</h2>
   <div class="four">
     <div><h3>Rules before AI</h3><p>If a rule can settle it, code settles it. The model gets only the part that needs judgment.</p></div>
